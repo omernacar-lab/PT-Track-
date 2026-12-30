@@ -24,9 +24,7 @@
   <meta property="og:image:alt" content="PT Track: üye listesi, kalan dersler ve ödeme durumları">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/inter-tr.woff2" as="font" type="font/woff2" crossorigin>
 
   <script type="application/ld+json">
   {
@@ -79,6 +77,7 @@
   </script>
 
   <style>
+    @font-face { font-family: 'Inter'; font-weight: 400 800; font-display: swap; src: url('assets/inter-tr.woff2') format('woff2'); }
     :root {
       --bg: #0C0D10;
       --bg-2: #15171C;
@@ -88,7 +87,7 @@
       --text: #F4F5F7;
       --muted: #A9AEBA;
       --accent: #FF5A64;
-      --accent-strong: #E63946;
+      --accent-strong: #D62F3C;
       --radius: 18px;
       --wrap: 1120px;
     }
@@ -129,7 +128,10 @@
     .lead { margin: 0 0 28px; font-size: 19px; color: var(--muted); max-width: 34em; }
     .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
     .store img { width: 168px; height: 56px; }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .rating { margin: 0; font-size: 15px; line-height: 1.4; color: var(--muted); }
+    .rating strong { color: var(--text); }
+    .stars { display: block; font-size: 18px; line-height: 1.2; letter-spacing: 2px; color: #FFC53D; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
     .chips li { padding: 6px 12px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--muted); border: 1px solid var(--line); }
     .hero-art { display: flex; justify-content: center; }
     .hero-art img { width: min(400px, 100%); filter: drop-shadow(0 30px 60px rgba(0, 0, 0, .45)); }
@@ -138,6 +140,16 @@
     section { padding: 64px 0; }
     h2 { margin: 0 0 12px; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.15; letter-spacing: -.8px; font-weight: 800; }
     .sub { margin: 0 0 36px; color: var(--muted); max-width: 40em; }
+
+    .reviews { padding-top: 32px; }
+    .reviews .sub { margin-bottom: 24px; }
+    .quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .quote { margin: 0; padding: 22px 24px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
+    .quote blockquote { margin: 0 0 10px; font-size: 19px; line-height: 1.45; font-weight: 600; }
+    .quote figcaption { font-size: 15px; color: var(--muted); }
+    .more { margin: 18px 0 0; font-size: 16px; }
+    .more a { color: var(--muted); text-underline-offset: 3px; }
+    .more a:hover { color: var(--text); }
 
     .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
     .feature { padding: 22px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
@@ -152,9 +164,9 @@
     .gallery figcaption { margin-top: 10px; font-size: 15px; color: var(--muted); text-align: center; }
     .gallery figcaption strong { display: block; color: var(--text); font-size: 16px; }
 
-    .who ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 0 0 18px; padding: 0; list-style: none; }
-    .who li { padding: 16px 18px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); font-weight: 600; }
-    .who p { margin: 0; color: var(--muted); }
+    .who .sub { margin-bottom: 20px; }
+    .who ul { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .who li { padding: 10px 16px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-size: 16px; font-weight: 600; }
 
     .guides { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
     .guide { display: block; padding: 20px 22px; border-radius: var(--radius); text-decoration: none; color: var(--muted); background: var(--card); border: 1px solid var(--line); }
@@ -175,6 +187,13 @@
     .final p { margin: 0 0 24px; color: var(--muted); }
     .final .store { display: inline-block; }
 
+    /* Telefonda, mağaza düğmeleri ve sayfa altı görünmezken çıkan indirme çubuğu */
+    .sticky { display: none; }
+    .sticky img { width: 40px; height: 40px; border-radius: 10px; }
+    .sticky span { flex: 1; font-size: 14px; line-height: 1.35; color: var(--muted); }
+    .sticky strong { display: block; font-size: 16px; color: var(--text); }
+    .sticky b { padding: 10px 20px; border-radius: 999px; font-size: 15px; color: #fff; background: var(--accent-strong); }
+
     footer { padding: 40px 0 56px; color: var(--muted); font-size: 15px; border-top: 1px solid var(--line); margin-top: 40px; }
     footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
     footer nav { display: flex; flex-wrap: wrap; gap: 20px; }
@@ -190,14 +209,32 @@
       .hero-art img { width: min(320px, 82%); }
       .top nav a.hide-sm { display: none; }
       section { padding: 48px 0; }
+      .reviews { padding-top: 16px; }
+      html { scroll-padding-bottom: 96px; }
+      .sticky { position: fixed; z-index: 10; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); max-width: 480px; margin: 0 auto; display: flex; align-items: center; gap: 12px;
+        padding: 10px 12px; border-radius: 18px; text-decoration: none; background: var(--card-2); border: 1px solid rgba(255, 255, 255, .14); box-shadow: 0 12px 32px rgba(0, 0, 0, .5);
+        visibility: hidden; opacity: 0; transform: translateY(16px); transition: opacity .2s, transform .2s, visibility .2s; }
+      .sticky.on { visibility: visible; opacity: 1; transform: none; }
     }
+    @media (max-width: 620px) {
+      .features { gap: 10px; }
+      .feature { display: grid; grid-template-columns: 28px 1fr; column-gap: 14px; padding: 16px; }
+      .feature .ico { grid-row: 1 / span 2; font-size: 24px; }
+      .feature h3 { margin: 0 0 4px; font-size: 18px; }
+      .feature p { font-size: 15.5px; line-height: 1.5; }
+      .who ul { gap: 8px; }
+      .who li { padding: 8px 14px; font-size: 14.5px; }
+      .quote { padding: 18px; }
+      .quote blockquote { font-size: 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .sticky { transition: none; } }
   </style>
 </head>
 <body>
 
 <div class="wrap">
   <header class="top">
-    <a class="brand" href="./"><img src="assets/icon-192.png" alt="" width="36" height="36">PT Track</a>
+    <a class="brand" href="./"><img src="assets/icon-108.webp" alt="" width="36" height="36">PT Track</a>
     <nav aria-label="Sayfa içi">
       <a class="hide-sm" href="#ozellikler">Özellikler</a>
       <a class="hide-sm" href="#rehberler">Rehberler</a>
@@ -216,17 +253,35 @@
         <p class="lead">Kimin kaç dersi kaldı, kim ödemedi, bu hafta kim ne zaman geliyor? Hepsi tek ekranda; kağıt defter, Excel ve WhatsApp karmaşası olmadan.</p>
         <div class="cta">
           <a class="store" href="https://apps.apple.com/tr/app/pt-track/id6757761419?l=tr"><img src="assets/app-store-tr.svg" alt="App Store'dan İndirin" width="168" height="56"></a>
-          <ul class="chips" aria-label="Öne çıkanlar">
-            <li>Ücretsiz</li>
-            <li>Reklamsız</li>
-            <li>Türkçe</li>
-          </ul>
+          <p class="rating"><span class="stars" aria-hidden="true">★★★★★</span> <strong>5,0</strong> · 12 puan</p>
         </div>
+        <ul class="chips" aria-label="Öne çıkanlar">
+          <li>Ücretsiz</li>
+          <li>Reklamsız</li>
+          <li>Türkçe</li>
+        </ul>
       </div>
       <div class="hero-art">
-        <img src="assets/telefon-uyeler.webp" width="970" height="1874" fetchpriority="high"
+        <img src="assets/telefon-uyeler.webp" srcset="assets/telefon-uyeler-640.webp 640w, assets/telefon-uyeler.webp 970w" sizes="(max-width: 860px) min(320px, 75vw), 400px"
+             width="970" height="1874" fetchpriority="high"
              alt="PT Track üye listesi: her üyenin kalan dersi ve ödeme durumu (ÖDENDİ, KISMİ, ÖDENMEDİ)">
       </div>
+    </section>
+
+    <section class="reviews" aria-labelledby="yorumlar-baslik">
+      <h2 id="yorumlar-baslik">App Store yorumlarından</h2>
+      <p class="sub">30 Aralık 2026 itibarıyla 12 puanın ortalaması 5 üzerinden 5,0.</p>
+      <div class="quotes">
+        <figure class="quote">
+          <blockquote>“tam ihtiyacım olan uygulama ve ücretsiz olması müthiş”</blockquote>
+          <figcaption>App Store yorumu, Ağustos 2026</figcaption>
+        </figure>
+        <figure class="quote">
+          <blockquote>“Personel Trainer hocaların hayatını kolaylaştırmak için bulunmaz bir nimet :)”</blockquote>
+          <figcaption>App Store yorumu, Nisan 2026</figcaption>
+        </figure>
+      </div>
+      <p class="more"><a href="https://apps.apple.com/tr/app/pt-track/id6757761419?l=tr&amp;see-all=reviews">Bütün yorumları App Store'da oku</a></p>
     </section>
 
     <section id="ozellikler" aria-labelledby="ozellikler-baslik">
@@ -236,7 +291,7 @@
         <article class="feature">
           <span class="ico" aria-hidden="true">🗓️</span>
           <h3>Haftalık Plan <span class="new">YENİ</span></h3>
-          <p>Pazar akşamı haftanın programını üye isimlerine dokunarak birkaç dakikada kur, geçen haftayı tek dokunuşla kopyala. Son 24 saatte gelen iptal ve değişikliklerde dersi yakmak ya da affetmek senin elinde.</p>
+          <p>Haftanın programını üye isimlerine dokunarak birkaç dakikada kur, geçen haftayı tek dokunuşla kopyala. Son 24 saatteki iptallerde dersi yakmak ya da affetmek senin elinde.</p>
         </article>
         <article class="feature">
           <span class="ico" aria-hidden="true">✅</span>
@@ -281,23 +336,23 @@
       <p class="sub">Görüntüler uygulamanın kendisinden alındı; isimler örnektir.</p>
       <div class="gallery">
         <figure>
-          <img src="assets/telefon-plan.webp" width="730" height="1352" loading="lazy" alt="Haftalık plan ekranı: üyelerin bu haftaki ders saatleri">
+          <img src="assets/telefon-plan.webp" srcset="assets/telefon-plan-440.webp 440w, assets/telefon-plan.webp 730w" sizes="(max-width: 960px) 56vw, 202px" width="730" height="1352" loading="lazy" alt="Haftalık plan ekranı: üyelerin bu haftaki ders saatleri">
           <figcaption><strong>Haftalık plan</strong>Kim, hangi gün, kaçta</figcaption>
         </figure>
         <figure>
-          <img src="assets/telefon-ders-dus.webp" width="730" height="1352" loading="lazy" alt="Ders düşüldü bildirimi ve geri al düğmesi">
+          <img src="assets/telefon-ders-dus.webp" srcset="assets/telefon-ders-dus-440.webp 440w, assets/telefon-ders-dus.webp 730w" sizes="(max-width: 960px) 56vw, 202px" width="730" height="1352" loading="lazy" alt="Ders düşüldü bildirimi ve geri al düğmesi">
           <figcaption><strong>Ders düş</strong>Yanlışsa geri al</figcaption>
         </figure>
         <figure>
-          <img src="assets/telefon-alacak.webp" width="730" height="1352" loading="lazy" alt="Tahsilat oranı ve ödeme bekleyen üyeler">
+          <img src="assets/telefon-alacak.webp" srcset="assets/telefon-alacak-440.webp 440w, assets/telefon-alacak.webp 730w" sizes="(max-width: 960px) 56vw, 202px" width="730" height="1352" loading="lazy" alt="Tahsilat oranı ve ödeme bekleyen üyeler">
           <figcaption><strong>Alacaklar</strong>Kim ne kadar borçlu</figcaption>
         </figure>
         <figure>
-          <img src="assets/telefon-whatsapp.webp" width="730" height="1352" loading="lazy" alt="Haftalık programı üyelere WhatsApp'tan gönderme ekranı">
+          <img src="assets/telefon-whatsapp.webp" srcset="assets/telefon-whatsapp-440.webp 440w, assets/telefon-whatsapp.webp 730w" sizes="(max-width: 960px) 56vw, 202px" width="730" height="1352" loading="lazy" alt="Haftalık programı üyelere WhatsApp'tan gönderme ekranı">
           <figcaption><strong>WhatsApp</strong>Programı tek dokunuşla gönder</figcaption>
         </figure>
         <figure>
-          <img src="assets/telefon-ay-ozeti.webp" width="730" height="1352" loading="lazy" alt="Aylık analiz: ders sayısı, tahsilat ve en aktif üyeler">
+          <img src="assets/telefon-ay-ozeti.webp" srcset="assets/telefon-ay-ozeti-440.webp 440w, assets/telefon-ay-ozeti.webp 730w" sizes="(max-width: 960px) 56vw, 202px" width="730" height="1352" loading="lazy" alt="Aylık analiz: ders sayısı, tahsilat ve en aktif üyeler">
           <figcaption><strong>Ayın özeti</strong>Ders, tahsilat, en aktifler</figcaption>
         </figure>
       </div>
@@ -379,6 +434,24 @@
     </nav>
   </div>
 </footer>
+
+<a class="sticky" href="https://apps.apple.com/tr/app/pt-track/id6757761419?l=tr">
+  <img src="assets/icon-108.webp" alt="" width="40" height="40">
+  <span><strong>PT Track</strong>Ücretsiz, iPhone için</span>
+  <b>İndir</b>
+</a>
+<script>
+  (() => {
+    const bar = document.querySelector('.sticky');
+    if (!('IntersectionObserver' in window)) return;
+    const gorunen = new Set();
+    const izleyici = new IntersectionObserver(kayitlar => {
+      for (const k of kayitlar) gorunen[k.isIntersecting ? 'add' : 'delete'](k.target);
+      bar.classList.toggle('on', gorunen.size === 0);
+    });
+    document.querySelectorAll('.store, footer').forEach(oge => izleyici.observe(oge));
+  })();
+</script>
 
 </body>
 </html>

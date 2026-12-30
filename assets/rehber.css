@@ -1,4 +1,5 @@
 /* Rehber sayfalarının ortak görünümü. Renkler, düğmeler ve SSS index.html ile aynıdır. */
+@font-face { font-family: 'Inter'; font-weight: 400 800; font-display: swap; src: url('inter-tr.woff2') format('woff2'); }
 :root {
   --bg: #0C0D10;
   --bg-2: #15171C;
